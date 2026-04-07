@@ -1,11 +1,11 @@
 {
-  "id": "akelapan-sufi-night",
-  "title": "Akelapan",
-  "description": "A dark, dreamy, and lonely theme with pastel moonlight aesthetics and graceful transitions.",
+  "id": "lucid-dream-fluid",
+  "title": "Lucid Fluid",
+  "description": "Massive typography with liquid-smooth animations and a heavily warped, beat-responsive blurred background.",
   "creators": ["aryan"],
   "minVersion": "2.0.5.6",
-  "hasShaders": false,
+  "hasShaders": true,
   "version": "1.0.0",
-  "tags": ["dark", "pastel", "sufi", "dreamy"],
+  "tags": ["lucid", "fluid", "glass", "animated"],
   "images": ["1.png"]
 }

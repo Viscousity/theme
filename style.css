@@ -1,62 +1,52 @@
 :root {
-  /* ----------------------------------------- */
-  /* TYPOGRAPHY: Poetic, Elegant, Solitary     */
-  /* ----------------------------------------- */
-  /* 'Amiri' or 'Playfair Display' gives that classic, soulful Sufi aesthetic */
-  --blyrics-font-family: 'Amiri', 'Playfair Display', 'Cinzel', serif;
-  --blyrics-font-size: 2.8rem;
-  --blyrics-font-weight: 400; /* Lighter weight for a delicate feel */
-  --blyrics-line-height: 1.6; /* Extra breathing room between lines */
-  --blyrics-translated-font-size: 1.8rem;
-  --blyrics-translated-font-weight: 400;
+  /* ---------------------- */
+  /* TYPOGRAPHY             */
+  /* ---------------------- */
+  /* Modern, clean, and large */
+  --blyrics-font-family: "Outfit", "SF Pro Display", "Inter", sans-serif;
+  --blyrics-font-size: 3.6rem;
+  --blyrics-font-weight: 800;
+  --blyrics-line-height: 1.35;
+  --blyrics-translated-font-size: 2.2rem;
+  --blyrics-translated-font-weight: 500;
 
-  /* ----------------------------------------- */
-  /* COLORS: Dark Night, Moonlight, Pastels    */
-  /* ----------------------------------------- */
-  /* Base color: Soft pastel silver for the stars/moonlight */
-  --blyrics-text-color: #e2e8f0; 
-  /* Highlight: Pale, dreamy starlight yellow for the swipe effect */
-  --blyrics-highlight-color: #fdf6e3; 
-  /* Active Lyric: A very subtle pastel lavender/moonlit glow */
-  --blyrics-lyric-active-color: #dcd0ff; 
-  /* Inactive Lyric: Heavily dimmed to emphasize the feeling of isolation */
-  --blyrics-lyric-inactive-color: rgba(226, 232, 240, 0.15); 
-  /* Translations: Muted pastel blue/grey */
-  --blyrics-translated-color: #94a3b8; 
+  /* ---------------------- */
+  /* COLORS                 */
+  /* ---------------------- */
+  --blyrics-text-color: #ffffff;
+  --blyrics-highlight-color: #ffffff;
+  --blyrics-lyric-active-color: #ffffff;
+  --blyrics-lyric-inactive-color: rgba(255, 255, 255, 0.15);
+  --blyrics-translated-color: rgba(255, 255, 255, 0.6);
 
-  /* Footer UI */
-  --blyrics-footer-bg-color: rgba(15, 23, 42, 0.4); /* Deep, transparent charcoal */
-  --blyrics-footer-text-color: #64748b;
-  --blyrics-error-color: #fca5a5; /* Pastel red for errors */
+  /* Deep glassmorphism UI */
+  --blyrics-footer-bg-color: rgba(0, 0, 0, 0.2);
+  --blyrics-footer-text-color: #f1f5f9;
+  --blyrics-error-color: #fb7185;
 
-  /* ----------------------------------------- */
-  /* LAYOUT & EFFECTS: Dreamy and Grainy       */
-  /* ----------------------------------------- */
-  --blyrics-padding: 2.5rem;
-  --blyrics-margin: 2rem;
-  --blyrics-border-radius: 1000rem;
-  
-  /* High UI blur to make the interface feel like frosted glass in the dark */
-  --blyrics-blur-amount: 45px; 
-  
-  /* The album art background is heavily blurred and desaturated to create a dark, lonely atmosphere */
-  --blyrics-background-blur: 140px; 
-  --blyrics-background-saturate: 0.4; /* Drains the color to keep the mood somber and dark */
-  
-  --blyrics-scale: 0.90; /* Inactive lines shrink slightly more */
-  --blyrics-active-scale: 1.05; /* Active line gently pushes forward */
-  --blyrics-inactive-opacity: 0.2; 
+  /* ---------------------- */
+  /* LAYOUT & GLASS UI      */
+  /* ---------------------- */
+  --blyrics-padding: 3rem;
+  --blyrics-margin: 2.5rem;
+  --blyrics-border-radius: 24px;
+
+  /* Extreme UI frost */
+  --blyrics-blur-amount: 60px;
+
+  --blyrics-scale: 0.85;
+  --blyrics-active-scale: 1.03;
+  --blyrics-inactive-opacity: 0.15;
   --blyrics-active-opacity: 1;
 
-  /* ----------------------------------------- */
-  /* ANIMATIONS: Slow, Drifting, Graceful      */
-  /* ----------------------------------------- */
-  /* Slower transitions make the lyrics feel like they are floating in space */
-  --blyrics-scale-transition-duration: 0.6s;
-  --blyrics-lyric-highlight-fade-in-duration: 0.7s;
-  --blyrics-lyric-highlight-fade-out-duration: 0.9s;
-  --blyrics-wobble-duration: 2.5s; /* Slowed down wobble for a calmer, less frantic feel */
-  --blyrics-lyric-scroll-duration: 0.8s;
-  --blyrics-lyric-scroll-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94); /* Smooth, easing glide */
-  --blyrics-timing-offset: 0.15s;
+  /* ---------------------- */
+  /* SUPER FLUID ANIMATIONS */
+  /* ---------------------- */
+  --blyrics-scale-transition-duration: 0.9s;
+  --blyrics-lyric-highlight-fade-in-duration: 0.4s;
+  --blyrics-lyric-highlight-fade-out-duration: 0.6s;
+  --blyrics-wobble-duration: 3.5s;
+  --blyrics-lyric-scroll-duration: 1.2s;
+  --blyrics-lyric-scroll-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  --blyrics-timing-offset: 0.2s;
 }
