@@ -1,52 +1,772 @@
+/* =========================================
+   LUCID FLUID v2.0 — by Aryan
+   A cinematic, breath-breathing glass theme.
+   Built on the BetterLyrics engine.
+   ========================================= */
+
+@import url("https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&display=swap");
+
+/* =========================================
+   BETTERLYRICS ENGINE HINTS
+   blyrics-line-synced-animation-delay = 0;
+   blyrics-long-word-threshold = 1500;
+   blyrics-early-scroll-consider-s = 0.6;
+   blyrics-queue-scroll-ms = 120;
+   ========================================= */
+
+/* =========================================
+   1. CSS VARIABLES / THEME CONTROL PANEL
+   ========================================= */
 :root {
-  /* ---------------------- */
-  /* TYPOGRAPHY             */
-  /* ---------------------- */
-  /* Modern, clean, and large */
-  --blyrics-font-family: "Outfit", "SF Pro Display", "Inter", sans-serif;
-  --blyrics-font-size: 3.6rem;
+  /* Glass settings */
+  --lucid-glass-blur: 28px;
+  --lucid-nav-glass-bg: rgba(10, 10, 14, 0);
+  --lucid-player-glass-bg: rgba(8, 8, 12, 0.25);
+  --lucid-menu-dark-bg: rgba(20, 20, 28, 0.4);
+
+  /* ---- BETTERLYRICS NATIVE ENGINE ---- */
+  --blyrics-font-family:
+    "Sora", "SF Pro Display", "Inter", system-ui, sans-serif;
+  --blyrics-font-size: 3.8rem;
   --blyrics-font-weight: 800;
-  --blyrics-line-height: 1.35;
-  --blyrics-translated-font-size: 2.2rem;
-  --blyrics-translated-font-weight: 500;
+  --blyrics-line-height: 1.32;
 
-  /* ---------------------- */
-  /* COLORS                 */
-  /* ---------------------- */
+  --blyrics-translated-font-size: 1.9rem;
+  --blyrics-translated-font-weight: 400;
+  --blyrics-translated-color: rgba(255, 255, 255, 0.45);
+
   --blyrics-text-color: #ffffff;
-  --blyrics-highlight-color: #ffffff;
-  --blyrics-lyric-active-color: #ffffff;
-  --blyrics-lyric-inactive-color: rgba(255, 255, 255, 0.15);
-  --blyrics-translated-color: rgba(255, 255, 255, 0.6);
+  --blyrics-highlight-color: rgba(255, 255, 255, 0.9);
+  --blyrics-lyric-active-color: color(display-p3 1 1 1 / 1);
+  --blyrics-lyric-inactive-color: color(display-p3 1 1 1 / 0.18);
 
-  /* Deep glassmorphism UI */
-  --blyrics-footer-bg-color: rgba(0, 0, 0, 0.2);
-  --blyrics-footer-text-color: #f1f5f9;
-  --blyrics-error-color: #fb7185;
+  --blyrics-footer-bg-color: rgba(255, 255, 255, 0.04);
+  --blyrics-footer-text-color: rgba(255, 255, 255, 0.5);
+  --blyrics-error-color: #ff6b8a;
 
-  /* ---------------------- */
-  /* LAYOUT & GLASS UI      */
-  /* ---------------------- */
-  --blyrics-padding: 3rem;
-  --blyrics-margin: 2.5rem;
-  --blyrics-border-radius: 24px;
-
-  /* Extreme UI frost */
+  --blyrics-padding: 3.2rem;
+  --blyrics-margin: 2.8rem;
+  --blyrics-border-radius: 20px;
   --blyrics-blur-amount: 60px;
 
-  --blyrics-scale: 0.85;
-  --blyrics-active-scale: 1.03;
-  --blyrics-inactive-opacity: 0.15;
+  --blyrics-scale: 0.88;
+  --blyrics-active-scale: 1.02;
+  --blyrics-inactive-opacity: 0.18;
   --blyrics-active-opacity: 1;
 
-  /* ---------------------- */
-  /* SUPER FLUID ANIMATIONS */
-  /* ---------------------- */
-  --blyrics-scale-transition-duration: 0.9s;
-  --blyrics-lyric-highlight-fade-in-duration: 0.4s;
-  --blyrics-lyric-highlight-fade-out-duration: 0.6s;
-  --blyrics-wobble-duration: 3.5s;
-  --blyrics-lyric-scroll-duration: 1.2s;
+  /* Super fluid animations */
+  --blyrics-scale-transition-duration: 0.85s;
+  --blyrics-lyric-highlight-fade-in-duration: 0.38s;
+  --blyrics-lyric-highlight-fade-out-duration: 0.65s;
+  --blyrics-wobble-duration: 4s;
+  --blyrics-lyric-scroll-duration: 1000ms;
   --blyrics-lyric-scroll-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
-  --blyrics-timing-offset: 0.2s;
+  --blyrics-timing-offset: 0.18s;
+  --blyrics-scroll-timing-offset: 0.55s;
+
+  /* Background */
+  --blyrics-background-blur: 120px;
+  --blyrics-background-saturate: 2.2;
+
+  /* Panel sizing */
+  --blyrics-panel-size: 50%;
+  --blyrics-fullscreen-panel-size: 55%;
+}
+
+@media (min-width: 1279px) {
+  :root {
+    --blyrics-font-size: 5.2rem;
+  }
+  .blyrics-background-lyric {
+    font-size: 0.65em;
+  }
+}
+
+/* =========================================
+   2. GLOBAL RESETS & UTILITIES
+   ========================================= */
+
+* {
+  font-family:
+    "Sora", "SF Pro Display", "Inter", system-ui, sans-serif !important;
+}
+
+::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  background: transparent !important;
+}
+
+* {
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+
+:root {
+  --ytmusic-scrollbar-width: 0px !important;
+}
+
+tp-yt-paper-icon-button,
+yt-button-shape,
+ytmusic-play-button-renderer,
+.yt-spec-button-shape-next {
+  transition:
+    transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.25s ease,
+    opacity 0.25s ease !important;
+}
+
+tp-yt-paper-icon-button:active,
+yt-button-shape:active,
+ytmusic-play-button-renderer:active,
+.yt-spec-button-shape-next:active {
+  transform: scale(0.91) !important;
+  transition: transform 0.12s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+/* =========================================
+   3. TOP NAV BAR — GLASS
+   ========================================= */
+
+ytmusic-app-layout > #nav-bar-background {
+  background: var(--lucid-nav-glass-bg) !important;
+  backdrop-filter: blur(var(--lucid-glass-blur)) !important;
+  -webkit-backdrop-filter: blur(var(--lucid-glass-blur)) !important;
+  height: 92px !important;
+  pointer-events: none !important;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    black 54px,
+    transparent 100%
+  ) !important;
+  mask-image: linear-gradient(
+    to bottom,
+    black 54px,
+    transparent 100%
+  ) !important;
+  border-bottom: none !important;
+  box-shadow: none !important;
+}
+
+ytmusic-app-layout #nav-bar-divider {
+  display: none !important;
+}
+
+ytmusic-nav-bar {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+yt-page-navigation-progress {
+  z-index: 9999 !important;
+}
+
+/* =========================================
+   4. SEARCH BOX
+   ========================================= */
+
+ytmusic-search-box .search-box {
+  border-radius: 22px !important;
+  background: rgba(255, 255, 255, 0.07) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease !important;
+}
+
+ytmusic-search-box:hover .search-box {
+  background: rgba(255, 255, 255, 0.12) !important;
+}
+
+ytmusic-search-box[opened] .search-box {
+  background: rgba(14, 14, 20, 0.96) !important;
+  border-radius: 22px 22px 0 0 !important;
+}
+
+ytmusic-search-box #suggestion-list {
+  background: rgba(14, 14, 20, 0.9) !important;
+  border-radius: 0 0 22px 22px !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-top-color: transparent !important;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.8) !important;
+  backdrop-filter: blur(20px) !important;
+  transition:
+    opacity 0.22s ease,
+    transform 0.22s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+/* =========================================
+   5. SIDEBAR — TRANSPARENT GLASS
+   ========================================= */
+
+#guide-wrapper {
+  background: rgba(10, 10, 14, 0) !important;
+  backdrop-filter: blur(var(--lucid-glass-blur)) !important;
+  -webkit-backdrop-filter: blur(var(--lucid-glass-blur)) !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.07) !important;
+}
+
+tp-yt-app-drawer,
+tp-yt-app-drawer #contentContainer,
+ytmusic-guide-renderer,
+#guide-content,
+#mini-guide,
+#mini-guide-spacer,
+#mini-guide-background,
+ytmusic-app-layout[guide-persistent-and-visible] #guide-wrapper {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+ytmusic-guide-entry-renderer tp-yt-paper-item {
+  border-radius: 14px !important;
+  margin: 0 8px !important;
+  transition: background-color 0.22s ease !important;
+}
+
+ytmusic-guide-entry-renderer:hover tp-yt-paper-item {
+  background: rgba(255, 255, 255, 0.09) !important;
+}
+
+ytmusic-guide-entry-renderer[active] tp-yt-paper-item {
+  background: rgba(255, 255, 255, 0.14) !important;
+}
+
+/* =========================================
+   6. HOME PAGE — CARD HOVER EFFECTS
+   ========================================= */
+
+ytmusic-two-row-item-renderer ytmusic-thumbnail-renderer #image {
+  overflow: hidden !important;
+}
+
+ytmusic-two-row-item-renderer ytmusic-thumbnail-renderer #image img {
+  transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+ytmusic-two-row-item-renderer:hover ytmusic-thumbnail-renderer #image img {
+  transform: scale(1.07) !important;
+}
+
+ytmusic-two-row-item-renderer:hover ytmusic-thumbnail-renderer {
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6) !important;
+}
+
+ytmusic-two-row-item-renderer .image-wrapper,
+ytmusic-two-row-item-renderer yt-img-shadow {
+  border-radius: 14px !important;
+  overflow: hidden !important;
+}
+
+ytmusic-responsive-list-item-renderer yt-img-shadow img {
+  border-radius: 10px !important;
+  transition: filter 0.3s ease !important;
+}
+
+ytmusic-responsive-list-item-renderer:hover yt-img-shadow img {
+  filter: brightness(0.45) !important;
+}
+
+/* =========================================
+   7. PLAYER BAR — FLOATING GLASS
+   ========================================= */
+
+ytmusic-player-bar {
+  background: var(--lucid-player-glass-bg) !important;
+  backdrop-filter: blur(var(--lucid-glass-blur)) saturate(1.5) !important;
+  -webkit-backdrop-filter: blur(var(--lucid-glass-blur)) saturate(1.5) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.07) !important;
+  box-shadow: 0 -8px 32px rgba(0, 0, 0, 0.4) !important;
+}
+
+/* =========================================
+   8. ALBUM ART MOVING BLURRED BACKGROUND
+   ========================================= */
+
+ytmusic-player-page::before {
+  content: "";
+  position: absolute;
+  inset: -10%;
+  background: var(--blyrics-background-img);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  filter: saturate(var(--blyrics-background-saturate))
+    blur(var(--blyrics-background-blur));
+  z-index: -100;
+  opacity: 0.35;
+  transform: scale(1.25);
+  transition:
+    opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+    background-image 1.2s ease !important;
+  animation: lucid-bg-breathe 12s ease-in-out infinite !important;
+}
+
+@keyframes lucid-bg-breathe {
+  0% {
+    transform: scale(1.25) translate(0px, 0px);
+  }
+  25% {
+    transform: scale(1.28) translate(-6px, -4px);
+  }
+  50% {
+    transform: scale(1.26) translate(4px, -6px);
+  }
+  75% {
+    transform: scale(1.29) translate(-4px, 6px);
+  }
+  100% {
+    transform: scale(1.25) translate(0px, 0px);
+  }
+}
+
+ytmusic-player-page[player-ui-state="MINIPLAYER"]::before,
+ytmusic-player-page[player-ui-state="INACTIVE"]::before {
+  opacity: 0 !important;
+}
+
+/* =========================================
+   9. LYRICS ENGINE — CORE OVERRIDES
+   ========================================= */
+
+/* Align synced lines */
+.blyrics--line[data-agent="v2"],
+.blyrics--line[data-agent="v3"] {
+  justify-content: flex-end;
+  text-align: right;
+  transform-origin: right center !important;
+}
+
+/* Base inactive state */
+.blyrics-container:not([data-sync="none"]):not(.blyrics-user-scrolling)
+  > .blyrics--line {
+  filter: blur(6px);
+  transform: scale(0.88) !important;
+  transition:
+    filter 0.5s ease-out,
+    opacity 0.5s ease-out,
+    transform 0.85s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+/* Lines before active — fade out upwards */
+.blyrics-container:not(.blyrics-user-scrolling)
+  > .blyrics--line:has(~ .blyrics--active):not(.blyrics--active):not(
+    .blyrics--animating
+  ) {
+  opacity: 0;
+  filter: blur(6px) !important;
+  transform: scale(0.88) !important;
+  transition:
+    filter 0.5s ease-out,
+    opacity 0.5s ease-out,
+    transform 0.85s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+/* Active line */
+.blyrics-container > .blyrics--line.blyrics--active,
+.blyrics-container > .blyrics--line.blyrics--animating {
+  opacity: 1;
+  filter: blur(0px) !important;
+  transform: scale(1) !important;
+  transition:
+    filter 0.38s ease-out var(--blyrics-anim-delay, 0s),
+    opacity 0.38s ease-out var(--blyrics-anim-delay, 0s),
+    transform 0.85s cubic-bezier(0.16, 1, 0.3, 1) var(--blyrics-anim-delay, 0s) !important;
+}
+
+/* User scrolling — disable transforms */
+.blyrics-container.blyrics-user-scrolling > .blyrics--line,
+.blyrics-container.blyrics-user-scrolling > .blyrics--line.blyrics--active,
+.blyrics-container.blyrics-user-scrolling > .blyrics--line.blyrics--animating {
+  transform: scale(0.95) !important;
+  filter: blur(0px) !important;
+  transition:
+    filter 0.3s ease-out,
+    transform 0.4s ease-out !important;
+}
+
+/* =========================================
+   10. PROGRESSIVE DEPTH BLUR ENGINE
+   ========================================= */
+
+.blyrics-container:not(.blyrics-user-scrolling)
+  > .blyrics--active:not(:has(~ .blyrics--active))
+  ~ .blyrics--line {
+  filter: blur(10px) !important;
+}
+.blyrics-container:not(.blyrics-user-scrolling)
+  > .blyrics--active:not(:has(~ .blyrics--active))
+  + .blyrics--line {
+  filter: blur(2.5px) !important;
+}
+.blyrics-container:not(.blyrics-user-scrolling)
+  > .blyrics--active:not(:has(~ .blyrics--active))
+  + .blyrics--line
+  + .blyrics--line {
+  filter: blur(4px) !important;
+}
+.blyrics-container:not(.blyrics-user-scrolling)
+  > .blyrics--active:not(:has(~ .blyrics--active))
+  + .blyrics--line
+  + .blyrics--line
+  + .blyrics--line {
+  filter: blur(6px) !important;
+}
+.blyrics-container:not(.blyrics-user-scrolling)
+  > .blyrics--active:not(:has(~ .blyrics--active))
+  + .blyrics--line
+  + .blyrics--line
+  + .blyrics--line
+  + .blyrics--line {
+  filter: blur(7.5px) !important;
+}
+.blyrics-container:not(.blyrics-user-scrolling)
+  > .blyrics--active:not(:has(~ .blyrics--active))
+  + .blyrics--line
+  + .blyrics--line
+  + .blyrics--line
+  + .blyrics--line
+  + .blyrics--line {
+  filter: blur(9px) !important;
+}
+
+/* =========================================
+   11. WORD-LEVEL (RICH SYNC) STYLES
+   ========================================= */
+
+.blyrics--line .blyrics--word,
+.blyrics--line .blyrics--word.blyrics--animating {
+  transform: translateY(0px) !important;
+  animation: none !important;
+  transition: transform calc(var(--blyrics-duration, 0ms) + 220ms)
+    calc(var(--blyrics-anim-delay, 0.05s) - 0.05s) !important;
+}
+
+.blyrics--word.blyrics-zero-dur-animate,
+.blyrics--word.blyrics-zero-dur-animate::after {
+  animation: none !important;
+  animation-delay: 0s !important;
+  transition-duration: 0s !important;
+}
+
+.blyrics--word::after {
+  --blyrics-glow-color: color(display-p3 1 1 1 / 0.0001);
+}
+
+.blyrics--word[data-long-word="true"]::after {
+  --blyrics-glow-color: color(display-p3 1 1 1 / 1);
+}
+
+@keyframes blyrics-glow {
+  0% {
+    filter: drop-shadow(0 0 1.2rem var(--blyrics-glow-color));
+  }
+  100% {
+    filter: drop-shadow(0 0 0rem var(--blyrics-glow-color));
+  }
+}
+
+/* Synced line word states */
+.blyrics-container[data-sync="synced"]
+  > .blyrics--line
+  > span
+  > .blyrics--word {
+  color: var(--blyrics-lyric-inactive-color) !important;
+  transition: color 0.45s ease-out !important;
+}
+
+.blyrics-container[data-sync="synced"]
+  > .blyrics--line.blyrics--animating
+  > span
+  > .blyrics--word {
+  color: var(--blyrics-lyric-active-color) !important;
+  transition: color 0.32s ease-out var(--blyrics-anim-delay, 0s) !important;
+}
+
+.blyrics-container[data-sync="synced"]
+  > .blyrics--line
+  > span
+  > .blyrics--word::after {
+  display: none !important;
+}
+
+/* =========================================
+   12. ROMANIZATION & TRANSLATION
+   ========================================= */
+
+.blyrics--line > .blyrics--romanized,
+.blyrics--line > .blyrics--translated {
+  color: var(--blyrics-lyric-inactive-color);
+  font-size: 1.5rem;
+  padding-block: 0;
+  background: none;
+  padding: 0;
+  border: 0;
+  animation: lucid-reveal 0.55s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  overflow: hidden;
+  transform-origin: top;
+}
+
+.blyrics--translated {
+  animation-delay: 0.14s;
+}
+
+.blyrics--romanized .blyrics-background-lyric,
+.blyrics--translated .blyrics-background-lyric {
+  font-size: 1em !important;
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+}
+
+@keyframes lucid-reveal {
+  from {
+    transform: translateY(-8px) scaleY(0.97);
+    opacity: 0;
+    max-height: 0;
+  }
+  to {
+    transform: translateY(0) scaleY(1);
+    max-height: 500px;
+  }
+}
+
+/* =========================================
+   13. FOOTER
+   ========================================= */
+
+.blyrics-footer {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  flex-wrap: wrap !important;
+  gap: 12px !important;
+  margin-bottom: 32px !important;
+  background: transparent !important;
+  border: none !important;
+  opacity: 0.35 !important;
+  transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.blyrics-footer:hover {
+  opacity: 1 !important;
+}
+
+.blyrics-footer__container,
+.blyrics-footer__discord {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  background: rgba(255, 255, 255, 0.05) !important;
+  backdrop-filter: blur(20px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 32px !important;
+  padding: 10px 18px 8px 14px !important;
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  cursor: pointer !important;
+  color: rgba(255, 255, 255, 1) !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  text-decoration: none !important;
+}
+
+.blyrics-footer__container:hover,
+.blyrics-footer__discord:hover {
+  background: rgba(255, 255, 255, 0.12) !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4) !important;
+}
+
+/* =========================================
+   14. AUTOSCROLL RESUME BUTTON
+   ========================================= */
+
+.autoscroll-resume-button {
+  transform: translate(-50%, 2.2em) !important;
+  transition:
+    opacity 0.22s linear,
+    transform 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+    text-shadow 0.25s ease !important;
+}
+
+.autoscroll-resume-button[autoscroll-hidden="true"] {
+  transform: translate(-50%, 0em) !important;
+}
+
+/* =========================================
+   15. EMPTY STATE — NO LYRICS
+   ========================================= */
+
+.blyrics-container[data-no-lyrics="true"] .blyrics--line > span {
+  display: none !important;
+}
+
+.blyrics-container[data-no-lyrics="true"] {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  height: 100% !important;
+  min-height: 50vh !important;
+}
+
+.blyrics-container[data-no-lyrics="true"] .blyrics--line::before {
+  content: "♫";
+  font-size: 6rem;
+  color: var(--blyrics-lyric-inactive-color);
+  line-height: 1;
+  margin-bottom: 0.5rem;
+}
+
+.blyrics-container[data-no-lyrics="true"] .blyrics--line::after {
+  content: "No lyrics found";
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--blyrics-lyric-inactive-color);
+  letter-spacing: -0.5px;
+}
+
+.blyrics-container[data-no-lyrics="true"] .blyrics--line {
+  position: relative !important;
+  transform: none !important;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  filter: none !important;
+  animation: lucid-fade-in 0.4s ease-out forwards !important;
+  opacity: 0;
+}
+
+@keyframes lucid-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================
+   16. PANEL TRANSITIONS
+   ========================================= */
+
+ytmusic-player-page #main-panel.ytmusic-player-page,
+ytmusic-player-page #player.ytmusic-player-page,
+ytmusic-player-page #side-panel.ytmusic-player-page {
+  transition:
+    max-width 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+    max-height 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+    min-width 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+    width 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+    height 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+    padding 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+    margin 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+    left 0.85s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+ytmusic-player-page {
+  transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+ytmusic-player-page #player.ytmusic-player-page {
+  border-radius: 14px !important;
+  overflow: hidden !important;
+  box-shadow: 0 10px 36px rgba(0, 0, 0, 0.55) !important;
+  background: transparent !important;
+}
+
+#song-media-window {
+  border-radius: 14px !important;
+}
+
+/* AUDIO MODE — fullscreen */
+ytmusic-player-page:not([video-mode]):not(
+    [is-video-truncation-fix-enabled]
+  )[player-fullscreened]:not([blyrics-dfs])
+  #main-panel.ytmusic-player-page {
+  flex-direction: column;
+}
+
+ytmusic-player-page:not([video-mode]):not(
+    [is-video-truncation-fix-enabled]
+  )[player-fullscreened]:not([blyrics-dfs])
+  #player.ytmusic-player-page {
+  width: 100% !important;
+  max-width: 55vh !important;
+  aspect-ratio: 1 !important;
+  height: auto !important;
+  max-height: none !important;
+  border-radius: 18px !important;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45) !important;
+}
+
+/* AUDIO MODE — standard */
+ytmusic-player-page:not([video-mode]):not([player-fullscreened]):not(
+    [blyrics-dfs]
+  ):not([player-ui-state="MINIPLAYER"])
+  #player.ytmusic-player-page {
+  width: 100% !important;
+  max-width: 52vh !important;
+  aspect-ratio: 1 !important;
+  height: auto !important;
+  max-height: none !important;
+  margin: 0 auto !important;
+  border-radius: 18px !important;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.4) !important;
+}
+
+/* =========================================
+   17. CHIP FILTERS & MISC
+   ========================================= */
+
+ytmusic-chip-cloud-renderer
+  ytmusic-chip-cloud-chip-renderer
+  a.yt-simple-endpoint {
+  background: rgba(255, 255, 255, 0.07) !important;
+  backdrop-filter: blur(14px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.06) !important;
+  border-radius: 32px !important;
+  color: #ffffff !important;
+  height: 36px !important;
+  padding: 0 8px !important;
+  display: flex !important;
+  align-items: center !important;
+  transition: all 0.3s ease !important;
+}
+
+ytmusic-chip-cloud-renderer
+  ytmusic-chip-cloud-chip-renderer
+  a.yt-simple-endpoint:hover {
+  background: rgba(255, 255, 255, 0.14) !important;
+}
+
+ytmusic-chip-cloud-renderer
+  ytmusic-chip-cloud-chip-renderer[is-selected]
+  a.yt-simple-endpoint {
+  background: #ffffff !important;
+  color: #000000 !important;
+  font-weight: 700 !important;
+}
+
+/* Artist page header dissolve */
+ytmusic-immersive-header-renderer .image,
+.image.ytmusic-immersive-header-renderer,
+ytmusic-data-bound-header-renderer #background {
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    black 60%,
+    transparent 100%
+  ) !important;
+  mask-image: linear-gradient(
+    to bottom,
+    black 60%,
+    transparent 100%
+  ) !important;
+  opacity: 0.82 !important;
+  filter: brightness(0.95);
 }

@@ -1,11 +1,12 @@
 {
-  "id": "lucid-dream-fluid",
+  "id": "lucid-fluid-v2",
   "title": "Lucid Fluid",
-  "description": "Massive typography with liquid-smooth animations and a heavily warped, beat-responsive blurred background.",
+  "description": "Cinematic glass theme with a breathing album-art background, progressive depth blur, and buttery-smooth lyric transitions. Built for immersion.",
   "creators": ["aryan"],
   "minVersion": "2.0.5.6",
   "hasShaders": true,
-  "version": "1.0.0",
-  "tags": ["lucid", "fluid", "glass", "animated"],
+  "version": "2.0.0",
+  "tags": ["dark", "glass", "fluid", "cinematic", "animated", "blur"],
   "images": ["1.png"]
 }
+  
