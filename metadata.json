@@ -1,0 +1,11 @@
+{
+  "id": "akelapan-sufi-night",
+  "title": "Akelapan",
+  "description": "A dark, dreamy, and lonely theme with pastel moonlight aesthetics and graceful transitions.",
+  "creators": ["aryan"],
+  "minVersion": "2.0.5.6",
+  "hasShaders": false,
+  "version": "1.0.0",
+  "tags": ["dark", "pastel", "sufi", "dreamy"],
+  "images": ["1.png"]
+}
