@@ -1,0 +1,22 @@
+{
+  "version": "2.0",
+  "settings": {
+    "enabled": true,
+    "kawarpOpacity": 0.62,
+    "kawarpWarpIntensity": 0.8,
+    "kawarpBlurPasses": 9,
+    "kawarpAnimationSpeed": 0.5,
+    "kawarpTransitionDuration": 1200,
+    "kawarpSaturation": 1.6,
+    "kawarpDithering": 0.003,
+    "kawarpAudioScaleBoost": 1.2,
+    "audioResponsive": true,
+    "audioSpeedMultiplier": 3,
+    "audioBeatThreshold": 1.0,
+    "pauseOnInactive": true,
+    "showLogs": false,
+    "showOnBrowsePages": true,
+    "enableAnimatedArt": true
+  },
+  "exportedAt": "2026-04-08T02:00:00.000Z"
+}

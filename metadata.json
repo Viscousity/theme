@@ -1,12 +1,11 @@
 {
-  "id": "lucid-fluid-v2",
-  "title": "Lucid Fluid",
-  "description": "Cinematic glass theme with a breathing album-art background, progressive depth blur, and buttery-smooth lyric transitions. Built for immersion.",
+  "id": "velvet-rose",
+  "title": "Velvet Rose",
+  "description": "A cinematic romantic theme with rose-gold accents, silky transitions, and a breathing album art atmosphere. Built for love songs.",
   "creators": ["aryan"],
   "minVersion": "2.0.5.6",
   "hasShaders": true,
-  "version": "2.0.0",
-  "tags": ["dark", "glass", "fluid", "cinematic", "animated", "blur"],
-  "images": ["1.png"]
+  "version": "1.0.0",
+  "tags": ["dark", "romantic", "glass", "soft", "serif", "rose"],
+  "images": []
 }
-  
